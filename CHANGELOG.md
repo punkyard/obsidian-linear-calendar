@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog and this project follows Semantic Versioning.
 
+## [0.2.1] - 2026-07-03
+
+### Added
+- Category enable/disable toggle in settings (#56 #57)
+- Move up/down arrows to reorder categories in settings (#56 #57)
+- Migration: old categories default to enabled (#56)
+
+### Changed
+- Categories combobox only shows enabled categories (#56 #57)
+- Settings row layout: left [↑][↓][name][color] | right [toggle][trash] (#56 #57)
+
 ## [0.2.0] - 2026-07-03
 
 ### Added
