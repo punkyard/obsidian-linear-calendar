@@ -343,15 +343,19 @@ export class LinearCalendarYearView extends ItemView {
 		}
 	}
 
-	private openEditEventModal(event: LinearCalendarEvent): void {
+	private async openEditEventModal(event: LinearCalendarEvent): Promise<void> {
+		const freshEvents = await loadEvents(this.plugin.app, this.plugin.settings.eventsFolder);
+		this.eventsCache = freshEvents;
+		const freshEvent = freshEvents.find(e => e.id === event.id) ?? event;
+
 		new EventModal(
 			this.plugin.app,
-			event.start,
+			freshEvent.start,
 			this.plugin.settings.defaultColor,
 			this.plugin.settings.categories,
 			async (data) => {
 				const updatedEvent: LinearCalendarEvent = {
-					...event,
+					...freshEvent,
 					title: data.title,
 					start: data.start,
 					end: data.end,
@@ -367,10 +371,10 @@ export class LinearCalendarYearView extends ItemView {
 					this.renderCurrentCalendar(calendarContainer, true);
 				}
 			},
-			event,
+			freshEvent,
 			async () => {
-				if (!event.filePath) return;
-				await deleteEvent(this.plugin.app, event.filePath);
+				if (!freshEvent.filePath) return;
+				await deleteEvent(this.plugin.app, freshEvent.filePath);
 				this.eventsCache = null;
 				const calendarContainer = this.contentEl.querySelector(".linear-calendar-calendar-container");
 				if (calendarContainer instanceof HTMLElement) {
