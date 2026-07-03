@@ -18,6 +18,8 @@ export interface CalendarLayoutOptions {
 	adaptMonthLanesToEvents: boolean;
 	responsiveMonthRowHeight: number;
 	responsiveLaneLimit: number;
+	highlightWeekends: boolean;
+	highlightWednesdays: boolean;
 }
 
 export function renderCalendar(
@@ -36,6 +38,8 @@ export function renderCalendar(
 		adaptMonthLanesToEvents: false,
 		responsiveMonthRowHeight: MONTH_BASE_HEIGHT,
 		responsiveLaneLimit: 1,
+		highlightWeekends: true,
+		highlightWednesdays: true,
 	};
 
 	container.classList.toggle("linear-calendar-mode-adaptive", layoutOptions.adaptMonthLanesToEvents);
@@ -49,7 +53,7 @@ export function renderCalendar(
 	}
 
 	// Top weekday row
-	renderWeekdayRow(wrapper, "linear-calendar-header-row linear-calendar-header-row-top");
+	renderWeekdayRow(wrapper, "linear-calendar-header-row linear-calendar-header-row-top", layoutOptions);
 
 	const monthsGrid = wrapper.createDiv("linear-calendar-months-grid");
 
@@ -59,10 +63,10 @@ export function renderCalendar(
 	}
 
 	// Bottom weekday row (repeated day line)
-	renderWeekdayRow(wrapper, "linear-calendar-header-row linear-calendar-header-row-bottom");
+	renderWeekdayRow(wrapper, "linear-calendar-header-row linear-calendar-header-row-bottom", layoutOptions);
 }
 
-function renderWeekdayRow(wrapper: HTMLElement, className: string): void {
+function renderWeekdayRow(wrapper: HTMLElement, className: string, layoutOptions: CalendarLayoutOptions): void {
 	const headerRow = wrapper.createDiv(className);
 	headerRow.createDiv("linear-calendar-weekday-side");
 
@@ -73,12 +77,12 @@ function renderWeekdayRow(wrapper: HTMLElement, className: string): void {
 		const cell = headerRow.createDiv("linear-calendar-weekday-cell");
 		cell.setText(weekdayLabels[dayIndex] || "");
 		cell.setAttribute("data-mb", weekdayLabelsMobile[dayIndex] || "");
-		if (isWeekend(dayIndex)) {
+		if (layoutOptions.highlightWeekends && isWeekend(dayIndex)) {
 			cell.addClass("linear-calendar-weekend");
 			if (dayIndex === 5) cell.addClass("linear-calendar-weekend-start");
 			if (dayIndex === 6) cell.addClass("linear-calendar-weekend-end");
 		}
-		if (isWednesday(dayIndex)) {
+		if (layoutOptions.highlightWednesdays && isWednesday(dayIndex)) {
 			cell.addClass("linear-calendar-wednesday");
 		}
 	}
@@ -130,12 +134,12 @@ function renderMonthRow(
 			cell.addClass("linear-calendar-today");
 		}
 
-		if (isWeekend(dayOfWeek)) {
+		if (layoutOptions.highlightWeekends && isWeekend(dayOfWeek)) {
 			cell.addClass("linear-calendar-weekend");
 			if (dayOfWeek === 5) cell.addClass("linear-calendar-weekend-start");
 			if (dayOfWeek === 6) cell.addClass("linear-calendar-weekend-end");
 		}
-		if (isWednesday(dayOfWeek)) {
+		if (layoutOptions.highlightWednesdays && isWednesday(dayOfWeek)) {
 			cell.addClass("linear-calendar-wednesday");
 		}
 
