@@ -6,6 +6,11 @@ The format is based on Keep a Changelog and this project follows Semantic Versio
 
 ## [Unreleased]
 
+## [0.1.12] - 2026-07-03
+
+### Added
+- Weekend and Wednesday highlight toggles in settings (#50 #51)
+
 ## [0.1.11] - 2026-06-24
 
 ### Fixed
