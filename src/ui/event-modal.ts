@@ -212,7 +212,7 @@ export class EventModal extends Modal {
 				closeList();
 			}
 		};
-		document.addEventListener("mousedown", this._outsideClickHandler);
+		activeDocument.addEventListener("mousedown", this._outsideClickHandler);
 
 		typeInput.addEventListener("keydown", (e) => {
 			if (e.key === "Escape") {
@@ -241,9 +241,9 @@ export class EventModal extends Modal {
 				return;
 			}
 			if (e.key === "Enter") {
-				const sel = listEl.querySelector(
+				const sel = listEl.querySelector<HTMLLIElement>(
 					".linear-calendar-combobox-selected"
-				) as HTMLLIElement | null;
+				);
 				if (sel) {
 					e.preventDefault();
 					typeInput.value = sel.dataset.value ?? sel.textContent ?? "";
@@ -354,7 +354,7 @@ export class EventModal extends Modal {
 	onClose(): void {
 		this.contentEl.empty();
 		if (this._outsideClickHandler) {
-			document.removeEventListener("mousedown", this._outsideClickHandler);
+			activeDocument.removeEventListener("mousedown", this._outsideClickHandler);
 		}
 	}
 }

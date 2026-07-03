@@ -152,7 +152,7 @@ export class LinearCalendarSettingTab extends PluginSettingTab {
 
 		containerEl.createEl("hr");
 
-		containerEl.createEl("h3", { text: "Categories" });
+		new Setting(containerEl).setName("Categories").setHeading();
 
 		const renderCategories = () => {
 			const existing = containerEl.querySelector(".linear-calendar-categories");
@@ -174,40 +174,48 @@ export class LinearCalendarSettingTab extends PluginSettingTab {
 				upBtn.className = "clickable-icon";
 				setIcon(upBtn, "chevron-up");
 				upBtn.ariaLabel = "Move up";
-				(upBtn as HTMLButtonElement).disabled = index === 0;
-				upBtn.addEventListener("click", async () => {
-					[cats[index - 1], cats[index]] = [cats[index]!, cats[index - 1]!];
-					await this.plugin.saveSettings();
-					renderCategories();
+				upBtn.disabled = index === 0;
+				upBtn.addEventListener("click", () => {
+					void (async () => {
+						[cats[index - 1], cats[index]] = [cats[index]!, cats[index - 1]!];
+						await this.plugin.saveSettings();
+						renderCategories();
+					})();
 				});
 
 				const downBtn = left.createEl("button");
 				downBtn.className = "clickable-icon";
 				setIcon(downBtn, "chevron-down");
 				downBtn.ariaLabel = "Move down";
-				(downBtn as HTMLButtonElement).disabled = index === cats.length - 1;
-				downBtn.addEventListener("click", async () => {
-					[cats[index + 1], cats[index]] = [cats[index]!, cats[index + 1]!];
-					await this.plugin.saveSettings();
-					renderCategories();
+				downBtn.disabled = index === cats.length - 1;
+				downBtn.addEventListener("click", () => {
+					void (async () => {
+						[cats[index + 1], cats[index]] = [cats[index]!, cats[index + 1]!];
+						await this.plugin.saveSettings();
+						renderCategories();
+					})();
 				});
 
 				const nameInput = left.createEl("input", {
 					attr: { type: "text", placeholder: "Category name" },
 				});
 				nameInput.value = category.name;
-				nameInput.addEventListener("change", async () => {
-					cats[index]!.name = nameInput.value.trim();
-					await this.plugin.saveSettings();
+				nameInput.addEventListener("change", () => {
+					void (async () => {
+						cats[index]!.name = nameInput.value.trim();
+						await this.plugin.saveSettings();
+					})();
 				});
 
 				const colorInput = left.createEl("input", {
 					attr: { type: "color" },
 				});
 				colorInput.value = category.color;
-				colorInput.addEventListener("change", async () => {
-					cats[index]!.color = colorInput.value;
-					await this.plugin.saveSettings();
+				colorInput.addEventListener("change", () => {
+					void (async () => {
+						cats[index]!.color = colorInput.value;
+						await this.plugin.saveSettings();
+					})();
 				});
 
 				// Right group: toggle trash
