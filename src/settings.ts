@@ -5,7 +5,7 @@ import { LinearCalendarSettings } from "./types";
 let laneCapDebounceTimer: number | null = null;
 
 export const DEFAULT_SETTINGS: LinearCalendarSettings = {
-	eventsFolder: "yearly-events",
+	eventsFolder: "Lindar",
 	defaultColor: "#4f46e5",
 	motto: "",
 	maxVisibleEventLanes: 0,
@@ -35,7 +35,7 @@ export class LinearCalendarSettingTab extends PluginSettingTab {
 			.setDesc("Folder used to store calendar event notes.")
 			.addText((text) =>
 				text
-					.setPlaceholder("Example: yearly-events")
+					.setPlaceholder("Example: Lindar")
 					.setValue(this.plugin.settings.eventsFolder)
 					.onChange(async (value) => {
 						this.plugin.settings.eventsFolder = value.trim() || DEFAULT_SETTINGS.eventsFolder;
@@ -82,22 +82,22 @@ export class LinearCalendarSettingTab extends PluginSettingTab {
 			);
 
 		new Setting(containerEl)
-			.setName("Highlight weekends")
-			.setDesc("Show weekend highlight in the calendar.")
+			.setName("Highlight Wednesdays")
+			.setDesc("Show Wednesday highlight in the calendar.")
 			.addToggle((toggle) =>
-				toggle.setValue(this.plugin.settings.highlightWeekends).onChange(async (value) => {
-					this.plugin.settings.highlightWeekends = value;
+				toggle.setValue(this.plugin.settings.highlightWednesdays).onChange(async (value) => {
+					this.plugin.settings.highlightWednesdays = value;
 					await this.plugin.saveSettings();
 					this.plugin.refreshCalendar();
 				})
 			);
 
 		new Setting(containerEl)
-			.setName("Highlight Wednesdays")
-			.setDesc("Show Wednesday highlight in the calendar.")
+			.setName("Highlight weekends")
+			.setDesc("Show weekend highlight in the calendar.")
 			.addToggle((toggle) =>
-				toggle.setValue(this.plugin.settings.highlightWednesdays).onChange(async (value) => {
-					this.plugin.settings.highlightWednesdays = value;
+				toggle.setValue(this.plugin.settings.highlightWeekends).onChange(async (value) => {
+					this.plugin.settings.highlightWeekends = value;
 					await this.plugin.saveSettings();
 					this.plugin.refreshCalendar();
 				})

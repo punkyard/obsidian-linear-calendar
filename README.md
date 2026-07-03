@@ -1,5 +1,4 @@
-# **Lindar** is under *development*
-🚧 Early development — breaking changes may occur
+# 🚧 **Lindar** is under *development*
 
 > Yet another yearly linear calendar plugin for Obsidian, designed for long-horizon planning, but:
 > • yearly
@@ -25,20 +24,13 @@ We'd like to thank him for his approach and his inspiration that guided the visu
 | Development guide | [`docs/development.md`](docs/development.md) |
 | Roadmap | [`docs/roadmap.md`](docs/roadmap.md) |
 | Design notes | [`docs/design.md`](docs/design.md) |
-| Day highlights | [`docs/highlights.md`](docs/highlights.md) |
+| Options & highlights | [`docs/options.md`](docs/options.md) - events folder, migration steps, day highlight toggles |
 | Changelog | [`CHANGELOG.md`](CHANGELOG.md) |
-
----
-## Day highlights
-
-Lindar highlights weekends and Wednesdays to help you navigate the calendar. Both highlights are enabled by default and can be toggled in **Settings → Community plugins → Lindar**.
-
-See [`docs/highlights.md`](docs/highlights.md) for details.
 
 ---
 ## Quick start
 
-1. choose your `Events notes folder` in `Settings > Community plugins > Lindar` (default is `yearly-events`)
+1. choose your `Events notes folder` in `Settings > Community plugins > Lindar` (default is `Lindar`)
 2. set hotkey for **Lindar: Open**` in `Settings > Hotkeys` (suggested: cmd+Shift+L`)
 3. open the `Linear Calendar` tab from the `ribbon` icon or command palette or hotkey
 4. click a date (soon drag across dates) to create an event

@@ -6,6 +6,9 @@ The format is based on Keep a Changelog and this project follows Semantic Versio
 
 ## [Unreleased]
 
+### Changed
+- Default events folder renamed from `yearly-events` to `Lindar/` (#52)
+
 ## [0.1.12] - 2026-07-03
 
 ### Added
