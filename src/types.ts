@@ -16,4 +16,6 @@ export interface LinearCalendarSettings {
 	motto: string;
 	maxVisibleEventLanes: number;
 	adaptMonthLanesToEvents: boolean;
+	highlightWeekends: boolean;
+	highlightWednesdays: boolean;
 }

@@ -25,7 +25,15 @@ We'd like to thank him for his approach and his inspiration that guided the visu
 | Development guide | [`docs/development.md`](docs/development.md) |
 | Roadmap | [`docs/roadmap.md`](docs/roadmap.md) |
 | Design notes | [`docs/design.md`](docs/design.md) |
+| Day highlights | [`docs/highlights.md`](docs/highlights.md) |
 | Changelog | [`CHANGELOG.md`](CHANGELOG.md) |
+
+---
+## Day highlights
+
+Lindar highlights weekends and Wednesdays to help you navigate the calendar. Both highlights are enabled by default and can be toggled in **Settings → Community plugins → Lindar**.
+
+See [`docs/highlights.md`](docs/highlights.md) for details.
 
 ---
 ## Quick start

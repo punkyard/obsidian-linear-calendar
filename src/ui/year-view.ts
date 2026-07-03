@@ -280,6 +280,8 @@ export class LinearCalendarYearView extends ItemView {
 				adaptMonthLanesToEvents: this.plugin.settings.adaptMonthLanesToEvents,
 				responsiveMonthRowHeight,
 				responsiveLaneLimit,
+				highlightWeekends: this.plugin.settings.highlightWeekends,
+				highlightWednesdays: this.plugin.settings.highlightWednesdays,
 			}
 		);
 	}

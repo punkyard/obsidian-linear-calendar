@@ -10,6 +10,8 @@ export const DEFAULT_SETTINGS: LinearCalendarSettings = {
 	motto: "",
 	maxVisibleEventLanes: 0,
 	adaptMonthLanesToEvents: false,
+	highlightWeekends: true,
+	highlightWednesdays: true,
 };
 
 export class LinearCalendarSettingTab extends PluginSettingTab {
@@ -77,6 +79,28 @@ export class LinearCalendarSettingTab extends PluginSettingTab {
 						await this.plugin.saveSettings();
 						this.plugin.refreshCalendar();
 					})
+			);
+
+		new Setting(containerEl)
+			.setName("Highlight weekends")
+			.setDesc("Show weekend highlight in the calendar.")
+			.addToggle((toggle) =>
+				toggle.setValue(this.plugin.settings.highlightWeekends).onChange(async (value) => {
+					this.plugin.settings.highlightWeekends = value;
+					await this.plugin.saveSettings();
+					this.plugin.refreshCalendar();
+				})
+			);
+
+		new Setting(containerEl)
+			.setName("Highlight Wednesdays")
+			.setDesc("Show Wednesday highlight in the calendar.")
+			.addToggle((toggle) =>
+				toggle.setValue(this.plugin.settings.highlightWednesdays).onChange(async (value) => {
+					this.plugin.settings.highlightWednesdays = value;
+					await this.plugin.saveSettings();
+					this.plugin.refreshCalendar();
+				})
 			);
 
 		let lanesSetting: Setting;
