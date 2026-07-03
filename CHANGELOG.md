@@ -4,10 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog and this project follows Semantic Versioning.
 
-## [Unreleased]
+## [0.2.0] - 2026-07-03
 
 ### Added
 - Open category system with per-color defaults and per-event color override (#53)
+- Custom combobox for category selector — click shows all options, type filters, keyboard navigable
+
+### Fixed
+- Description read from note body instead of frontmatter — re-opening modal shows saved description (#54 #55)
+
+### Changed
+- Breaking: `date`/`endDate` frontmatter renamed to `start`/`end` (legacy fallback kept)
+- Breaking: TYPE label renamed to CATEGORY in event modal
 
 ## [0.1.12] - 2026-07-03
 

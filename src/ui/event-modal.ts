@@ -26,6 +26,7 @@ export class EventModal extends Modal {
 	private _typeInput!: HTMLInputElement;
 	private _participantsInput!: HTMLTextAreaElement;
 	private _descriptionInput!: HTMLTextAreaElement;
+	private _outsideClickHandler?: (e: MouseEvent) => void;
 
 	constructor(
 		app: App,
@@ -121,36 +122,135 @@ export class EventModal extends Modal {
 		colorInput.value = this.existingEvent?.color ?? this.defaultColor;
 		this._colorInput = colorInput;
 
-		// Category
+		// Category — custom combobox
 		const typeGroup = form.createDiv("linear-calendar-modal-field");
 		typeGroup.createEl("label", {
 			text: "Category",
 			attr: { for: "linear-calendar-type" },
 		});
-		const typeInput = typeGroup.createEl("input", {
+		const comboboxEl = typeGroup.createDiv("linear-calendar-combobox");
+		const typeInput = comboboxEl.createEl("input", {
 			attr: {
 				type: "text",
 				id: "linear-calendar-type",
-				placeholder: "Select a category",
-				list: "linear-calendar-event-types",
+				placeholder: "Select or type a category",
+				autocomplete: "off",
 			},
 		});
 		typeInput.value = this.existingEvent?.type ?? "";
 		this._typeInput = typeInput;
 
-		const typeSuggestions = form.createEl("datalist", {
-			attr: { id: "linear-calendar-event-types" },
+		const toggleBtn = comboboxEl.createEl("button", {
+			attr: { type: "button", "aria-label": "Toggle categories" },
+			text: "▾",
 		});
+		toggleBtn.addClass("linear-calendar-combobox-toggle");
+
+		const listEl = comboboxEl.createEl("ul");
+		listEl.addClass("linear-calendar-combobox-list");
+
 		for (const cat of this.categories) {
-			typeSuggestions.createEl("option", { attr: { value: cat.name } });
+			const li = listEl.createEl("li", { text: cat.name });
+			li.dataset.value = cat.name;
 		}
 
+		const openList = () => {
+			listEl.addClass("linear-calendar-combobox-open");
+			toggleBtn.textContent = "▴";
+		};
+
+		const closeList = () => {
+			listEl.removeClass("linear-calendar-combobox-open");
+			toggleBtn.textContent = "▾";
+		};
+
+		const filterList = (query: string) => {
+			const q = query.toLowerCase();
+			listEl.querySelectorAll("li").forEach((li) => {
+				li.style.display = li.textContent?.toLowerCase().includes(q) ? "" : "none";
+			});
+		};
+
+		listEl.addEventListener("mousedown", (e) => {
+			const li = (e.target as HTMLElement).closest("li");
+			if (!li) return;
+			e.preventDefault();
+			typeInput.value = li.dataset.value ?? li.textContent ?? "";
+			const match = this.categories.find((c) => c.name === typeInput.value);
+			if (match) colorInput.value = match.color;
+			closeList();
+			typeInput.focus();
+		});
+
+		typeInput.addEventListener("focus", () => {
+			openList();
+			filterList(typeInput.value);
+		});
+
 		typeInput.addEventListener("input", () => {
+			filterList(typeInput.value);
 			const match = this.categories.find(
 				(c) => c.name.toLowerCase() === typeInput.value.toLowerCase()
 			);
-			if (match) {
-				colorInput.value = match.color;
+			if (match) colorInput.value = match.color;
+			if (!listEl.hasClass("linear-calendar-combobox-open")) {
+				openList();
+			}
+		});
+
+		toggleBtn.addEventListener("click", () => {
+			if (listEl.hasClass("linear-calendar-combobox-open")) {
+				closeList();
+			} else {
+				openList();
+				filterList(typeInput.value);
+			}
+		});
+
+		this._outsideClickHandler = (e) => {
+			if (!comboboxEl.contains(e.target as Node)) {
+				closeList();
+			}
+		};
+		document.addEventListener("mousedown", this._outsideClickHandler);
+
+		typeInput.addEventListener("keydown", (e) => {
+			if (e.key === "Escape") {
+				closeList();
+				return;
+			}
+			const items = Array.from(listEl.querySelectorAll("li")).filter(
+				(li) => li.style.display !== "none"
+			);
+			if (!items.length) return;
+			if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+				e.preventDefault();
+				const idx = items.findIndex((li) =>
+					li.hasClass("linear-calendar-combobox-selected")
+				);
+				const next =
+					e.key === "ArrowDown"
+						? idx < items.length - 1
+							? idx + 1
+							: 0
+						: idx > 0
+							? idx - 1
+							: items.length - 1;
+				items.forEach((li) => li.removeClass("linear-calendar-combobox-selected"));
+				items[next]!.addClass("linear-calendar-combobox-selected");
+				return;
+			}
+			if (e.key === "Enter") {
+				const sel = listEl.querySelector(
+					".linear-calendar-combobox-selected"
+				) as HTMLLIElement | null;
+				if (sel) {
+					e.preventDefault();
+					typeInput.value = sel.dataset.value ?? sel.textContent ?? "";
+					const match = this.categories.find((c) => c.name === typeInput.value);
+					if (match) colorInput.value = match.color;
+					closeList();
+				}
 			}
 		});
 
@@ -253,5 +353,8 @@ export class EventModal extends Modal {
 
 	onClose(): void {
 		this.contentEl.empty();
+		if (this._outsideClickHandler) {
+			document.removeEventListener("mousedown", this._outsideClickHandler);
+		}
 	}
 }

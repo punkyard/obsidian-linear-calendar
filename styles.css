@@ -521,6 +521,82 @@
 
 
 
+/* Custom combobox for category selector */
+.linear-calendar-combobox {
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+
+.linear-calendar-combobox input {
+	flex: 1;
+	padding: 6px 30px 6px 8px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	background-color: var(--background-primary);
+	color: var(--text-normal);
+	font-size: 0.9rem;
+	box-sizing: border-box;
+	width: 100%;
+}
+
+.linear-calendar-combobox-toggle {
+	position: absolute;
+	right: 2px;
+	top: 50%;
+	transform: translateY(-50%);
+	background: none;
+	border: none;
+	cursor: pointer;
+	padding: 4px 6px;
+	font-size: 0.75rem;
+	line-height: 1;
+	color: var(--text-muted);
+	border-radius: 3px;
+}
+
+.linear-calendar-combobox-toggle:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+.linear-calendar-combobox-list {
+	display: none;
+	position: absolute;
+	top: 100%;
+	left: 0;
+	right: 0;
+	z-index: 100;
+	background-color: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+	max-height: 200px;
+	overflow-y: auto;
+	margin: 2px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.linear-calendar-combobox-list.linear-calendar-combobox-open {
+	display: block;
+}
+
+.linear-calendar-combobox-list li {
+	padding: 6px 10px;
+	cursor: pointer;
+	font-size: 0.9rem;
+	color: var(--text-normal);
+	transition: background-color 0.1s ease;
+}
+
+.linear-calendar-combobox-list li:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+.linear-calendar-combobox-list li.linear-calendar-combobox-selected {
+	background-color: var(--background-modifier-hover);
+}
+
 /* Mobile: single-letter days, 2-letter months */
 @media (max-width: 600px) {
 	.linear-calendar-weekday-cell {
