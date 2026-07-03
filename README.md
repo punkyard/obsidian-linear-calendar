@@ -26,6 +26,7 @@ We'd like to thank him for his approach and his inspiration that guided the visu
 | Roadmap | [`docs/roadmap.md`](docs/roadmap.md) |
 | Design notes | [`docs/design.md`](docs/design.md) |
 | Day highlights | [`docs/highlights.md`](docs/highlights.md) |
+| Categories | [`docs/categories.md`](docs/categories.md) — type labels with default colors, per-event override |
 | Changelog | [`CHANGELOG.md`](CHANGELOG.md) |
 
 ---

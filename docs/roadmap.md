@@ -61,7 +61,14 @@
 
 ## Polish backlog
 
-### Phase 5 — polish
+### Phase 5 — open category system
+- [x] Add `EventCategory` interface and `categories` field to settings
+- [x] Dynamic category CRUD in settings UI
+- [x] Replace hardcoded type suggestions with user-defined categories
+- [x] Auto-fill color picker when category name matches
+- [x] Document category system in `docs/categories.md`
+
+### Phase 6 — polish
 - [ ] Add hover details / tooltip behavior
 - [ ] Improve spacing, typography, borders, and color balance
 - [ ] Auto-scroll the view so today is visible when useful
@@ -71,7 +78,7 @@
 - [ ] Self-review against Obsidian developer policies and plugin guidelines
 - [ ] Test on macOS, Windows, and Linux where possible
 
-### Phase 6 — release and submission
+### Phase 7 — release and submission
 - [ ] Bump `manifest.json` version using SemVer
 - [ ] Update `versions.json` to map plugin version to minimum app version
 - [ ] Ensure `manifest.json` includes stable `id`, `name`, `version`, `author`, `description`, `minAppVersion`, and `isDesktopOnly`

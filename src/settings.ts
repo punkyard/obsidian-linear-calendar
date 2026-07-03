@@ -5,13 +5,24 @@ import { LinearCalendarSettings } from "./types";
 let laneCapDebounceTimer: number | null = null;
 
 export const DEFAULT_SETTINGS: LinearCalendarSettings = {
-	eventsFolder: "yearly-events",
+	eventsFolder: "Lindar",
 	defaultColor: "#4f46e5",
 	motto: "",
 	maxVisibleEventLanes: 0,
 	adaptMonthLanesToEvents: false,
 	highlightWeekends: true,
 	highlightWednesdays: true,
+	categories: [
+		{ name: "appointment", color: "#4f46e5" },
+		{ name: "call", color: "#0891b2" },
+		{ name: "meal", color: "#65a30d" },
+		{ name: "meeting", color: "#ca8a04" },
+		{ name: "travel", color: "#ea580c" },
+		{ name: "deadline", color: "#dc2626" },
+		{ name: "task", color: "#7c3aed" },
+		{ name: "reminder", color: "#0d9488" },
+		{ name: "other", color: "#78716c" },
+	],
 };
 
 export class LinearCalendarSettingTab extends PluginSettingTab {
@@ -25,10 +36,6 @@ export class LinearCalendarSettingTab extends PluginSettingTab {
 	display(): void {
 		const { containerEl } = this;
 		containerEl.empty();
-
-		containerEl.createEl("p", {
-			text: "⚠️ Early development — expect breaking changes",
-		});
 
 		new Setting(containerEl)
 			.setName("Event notes folder")
@@ -82,22 +89,22 @@ export class LinearCalendarSettingTab extends PluginSettingTab {
 			);
 
 		new Setting(containerEl)
-			.setName("Highlight weekends")
-			.setDesc("Show weekend highlight in the calendar.")
+			.setName("Highlight Wednesdays")
+			.setDesc("Show Wednesday highlight in the calendar.")
 			.addToggle((toggle) =>
-				toggle.setValue(this.plugin.settings.highlightWeekends).onChange(async (value) => {
-					this.plugin.settings.highlightWeekends = value;
+				toggle.setValue(this.plugin.settings.highlightWednesdays).onChange(async (value) => {
+					this.plugin.settings.highlightWednesdays = value;
 					await this.plugin.saveSettings();
 					this.plugin.refreshCalendar();
 				})
 			);
 
 		new Setting(containerEl)
-			.setName("Highlight Wednesdays")
-			.setDesc("Show Wednesday highlight in the calendar.")
+			.setName("Highlight weekends")
+			.setDesc("Show weekend highlight in the calendar.")
 			.addToggle((toggle) =>
-				toggle.setValue(this.plugin.settings.highlightWednesdays).onChange(async (value) => {
-					this.plugin.settings.highlightWednesdays = value;
+				toggle.setValue(this.plugin.settings.highlightWeekends).onChange(async (value) => {
+					this.plugin.settings.highlightWeekends = value;
 					await this.plugin.saveSettings();
 					this.plugin.refreshCalendar();
 				})
@@ -142,6 +149,59 @@ export class LinearCalendarSettingTab extends PluginSettingTab {
 			});
 
 		lanesSetting.settingEl.toggle(!this.plugin.settings.adaptMonthLanesToEvents);
+
+		containerEl.createEl("hr");
+
+		containerEl.createEl("h3", { text: "Categories" });
+
+		const renderCategories = () => {
+			const existing = containerEl.querySelector(".linear-calendar-categories");
+			if (existing) existing.remove();
+
+			const wrapper = containerEl.createDiv("linear-calendar-categories");
+
+			this.plugin.settings.categories.forEach((category, index) => {
+				const setting = new Setting(wrapper)
+					.addText((text) =>
+						text
+							.setPlaceholder("Category name")
+							.setValue(category.name)
+							.onChange(async (value) => {
+								this.plugin.settings.categories[index]!.name = value.trim();
+								await this.plugin.saveSettings();
+							})
+					)
+					.addColorPicker((color) =>
+						color.setValue(category.color).onChange(async (value) => {
+							this.plugin.settings.categories[index]!.color = value;
+							await this.plugin.saveSettings();
+						})
+					)
+					.addExtraButton((button) =>
+						button
+							.setIcon("trash")
+							.setTooltip("Delete category")
+							.onClick(async () => {
+								this.plugin.settings.categories.splice(index, 1);
+								await this.plugin.saveSettings();
+								renderCategories();
+							})
+					);
+			});
+
+			new Setting(wrapper).addButton((button) =>
+				button
+					.setButtonText("+ Add category")
+					.setCta()
+					.onClick(async () => {
+						this.plugin.settings.categories.push({ name: "", color: "#4f46e5" });
+						await this.plugin.saveSettings();
+						renderCategories();
+					})
+			);
+		};
+
+		renderCategories();
 	}
 
 	private async updateAdaptMonthLanesToEvents(value: boolean): Promise<void> {
