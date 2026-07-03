@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog and this project follows Semantic Versioning.
 
+## [0.2.2] - 2026-07-03
+
+### Fixed
+- Edit modal now reloads event from disk — picks up external note edits to participants, description, etc. (#58 #59)
+
 ## [0.2.1] - 2026-07-03
 
 ### Added
