@@ -313,6 +313,7 @@ export class LinearCalendarYearView extends ItemView {
 			this.plugin.app,
 			dateStr,
 			this.plugin.settings.defaultColor,
+			this.plugin.settings.categories,
 			async (data) => {
 				const event: LinearCalendarEvent = {
 					id: generateEventId(),
@@ -347,6 +348,7 @@ export class LinearCalendarYearView extends ItemView {
 			this.plugin.app,
 			event.start,
 			this.plugin.settings.defaultColor,
+			this.plugin.settings.categories,
 			async (data) => {
 				const updatedEvent: LinearCalendarEvent = {
 					...event,

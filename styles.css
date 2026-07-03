@@ -273,7 +273,8 @@
 }
 
 .linear-calendar-cell.linear-calendar-today {
-	border-right: none;
+	background-color: color-mix(in srgb, var(--linear-calendar-today-color, var(--interactive-accent)) 20%, transparent);
+	border-radius: 4px;
 }
 
 .linear-calendar-cell.linear-calendar-today .linear-calendar-date-number {

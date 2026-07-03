@@ -78,16 +78,16 @@ export async function loadEvents(
 		const allDay = frontmatterBoolean(fm.allDay);
 		if (allDay === false) continue;
 
-		const eventMarker = frontmatterBoolean(fm.event);
+		const eventMarker = frontmatterBoolean(fm.event) ?? frontmatterBoolean(fm["lindar-event"]);
 		if (eventMarker === false) continue;
 
-		const startDate = frontmatterString(fm.date, frontmatterString(fm.start, ""));
+		const startDate = frontmatterString(fm.start, frontmatterString(fm.date, ""));
 		if (!startDate) continue;
 
-		const endDate = frontmatterString(fm.endDate, frontmatterString(fm.end, startDate));
+		const endDate = frontmatterString(fm.end, frontmatterString(fm.endDate, startDate));
 
 		events.push({
-			id: frontmatterString(fm.uid, frontmatterString(fm.id, child.basename)),
+			id: frontmatterString(fm.uid, child.basename),
 			title: frontmatterString(fm.title, "Untitled"),
 			start: startDate,
 			end: endDate,
@@ -191,18 +191,21 @@ function stripWikilink(name: string): string {
 function buildEventNote(event: LinearCalendarEvent): string {
 	const lines: string[] = [
 		"---",
-		`uid: ${yamlString(event.id)}`,
-		"event: true",
-		"allDay: true",
 		`title: ${yamlString(event.title)}`,
-		`date: ${event.start}`,
-		`endDate: ${event.end}`,
-		`color: "${event.color}"`,
 	];
 
 	if (event.type) {
 		lines.push(`type: ${yamlString(event.type)}`);
 	}
+
+	lines.push(
+		`uid: ${yamlString(event.id)}`,
+		`color: "${event.color}"`,
+		"event: true",
+		"allDay: true",
+		`start: ${event.start}`,
+		`end: ${event.end}`,
+	);
 
 	if (event.participants && event.participants.length > 0) {
 		lines.push("participants:");

@@ -1,3 +1,8 @@
+export interface EventCategory {
+	name: string;
+	color: string;
+}
+
 export interface LinearCalendarEvent {
 	id: string;
 	title: string;
@@ -18,4 +23,5 @@ export interface LinearCalendarSettings {
 	adaptMonthLanesToEvents: boolean;
 	highlightWeekends: boolean;
 	highlightWednesdays: boolean;
+	categories: EventCategory[];
 }

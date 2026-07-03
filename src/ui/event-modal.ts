@@ -1,5 +1,5 @@
 import { App, Modal, TFile } from "obsidian";
-import type { LinearCalendarEvent } from "../types";
+import type { EventCategory, LinearCalendarEvent } from "../types";
 
 export interface EventFormData {
 	title: string;
@@ -14,6 +14,7 @@ export interface EventFormData {
 export class EventModal extends Modal {
 	private readonly initialDate: string;
 	private readonly defaultColor: string;
+	private readonly categories: EventCategory[];
 	private readonly onSave: (data: EventFormData) => Promise<void> | void;
 	private readonly onDelete?: () => Promise<void> | void;
 	private readonly existingEvent?: LinearCalendarEvent;
@@ -30,6 +31,7 @@ export class EventModal extends Modal {
 		app: App,
 		initialDate: string,
 		defaultColor: string,
+		categories: EventCategory[],
 		onSave: (data: EventFormData) => Promise<void> | void,
 		existingEvent?: LinearCalendarEvent,
 		onDelete?: () => Promise<void> | void
@@ -37,6 +39,7 @@ export class EventModal extends Modal {
 		super(app);
 		this.initialDate = initialDate;
 		this.defaultColor = defaultColor;
+		this.categories = categories;
 		this.onSave = onSave;
 		this.existingEvent = existingEvent;
 		this.onDelete = onDelete;
@@ -118,17 +121,17 @@ export class EventModal extends Modal {
 		colorInput.value = this.existingEvent?.color ?? this.defaultColor;
 		this._colorInput = colorInput;
 
-		// Type
+		// Category
 		const typeGroup = form.createDiv("linear-calendar-modal-field");
 		typeGroup.createEl("label", {
-			text: "Type",
+			text: "Category",
 			attr: { for: "linear-calendar-type" },
 		});
 		const typeInput = typeGroup.createEl("input", {
 			attr: {
 				type: "text",
 				id: "linear-calendar-type",
-				placeholder: "Appointment, call, meal, meeting…",
+				placeholder: "Select a category",
 				list: "linear-calendar-event-types",
 			},
 		});
@@ -138,9 +141,18 @@ export class EventModal extends Modal {
 		const typeSuggestions = form.createEl("datalist", {
 			attr: { id: "linear-calendar-event-types" },
 		});
-		for (const type of ["appointment", "call", "meal", "meeting", "travel", "deadline", "task", "reminder", "other"]) {
-			typeSuggestions.createEl("option", { attr: { value: type } });
+		for (const cat of this.categories) {
+			typeSuggestions.createEl("option", { attr: { value: cat.name } });
 		}
+
+		typeInput.addEventListener("input", () => {
+			const match = this.categories.find(
+				(c) => c.name.toLowerCase() === typeInput.value.toLowerCase()
+			);
+			if (match) {
+				colorInput.value = match.color;
+			}
+		});
 
 		// Participants
 		const participantsGroup = form.createDiv("linear-calendar-modal-field");

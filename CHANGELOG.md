@@ -6,6 +6,9 @@ The format is based on Keep a Changelog and this project follows Semantic Versio
 
 ## [Unreleased]
 
+### Added
+- Open category system with per-color defaults and per-event color override (#53)
+
 ## [0.1.12] - 2026-07-03
 
 ### Added
