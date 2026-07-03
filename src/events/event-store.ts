@@ -94,7 +94,7 @@ export async function loadEvents(
 			color: frontmatterString(fm.color, "#4f46e5"),
 			type: optionalFrontmatterString(fm.type),
 			participants: frontmatterStringList(fm.participants)?.map(stripWikilink),
-			description: optionalFrontmatterString(fm.description),
+			description: extractBody(content) ?? optionalFrontmatterString(fm.description),
 			filePath: child.path,
 		});
 	}
@@ -126,6 +126,12 @@ export async function deleteEvent(
 	if (file instanceof TFile) {
 		await app.fileManager.trashFile(file);
 	}
+}
+
+function extractBody(content: string): string | undefined {
+	const match = content.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?([\s\S]*)$/);
+	const body = match?.[1]?.trim();
+	return body || undefined;
 }
 
 function frontmatterString(value: unknown, fallback: string): string {
