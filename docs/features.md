@@ -51,13 +51,13 @@ uid: abc123
 event: true
 allDay: true
 title: Birthday party
-date: 2026-04-20
-endDate: 2026-04-22
+start: 2026-04-20
+end: 2026-04-22
 color: "#e74c3c"
 type: appointment
 participants:
-    - Alice
-    - Bob
+    - "[[Alice]]"
+    - "[[Bob]]"
 ---
 Optional notes about the event...
 ```
@@ -65,15 +65,15 @@ Optional notes about the event...
 ## Event frontmatter
 
 - `uid`: stable internal event id
-- `event: true`: explicit marker for Lindar event notes
+- `event: true` or `lindar-event: true`: explicit marker for Lindar event notes
 - `allDay: true`: current storage mode for yearly bar rendering
 - `title`: visible label in the calendar
-- `date`: start date in `YYYY-MM-DD`
-- `endDate`: inclusive end date in `YYYY-MM-DD`
+- `start`: start date in `YYYY-MM-DD` (also accepts legacy `date`)
+- `end`: inclusive end date in `YYYY-MM-DD` (also accepts legacy `endDate`)
 - `color`: event bar color
-- `type`: optional free-text classifier
-- `participants`: optional YAML list of people involved
-- note body: optional notes/details
+- `type`: optional category name matching a category defined in settings
+- `participants`: optional YAML list — each participant auto-wrapped as `[[wikilink]]` on save, brackets stripped for clean display in modal
+- note body: optional description/details
 
 `type` stays intentionally free-form. Use values like:
 
@@ -93,6 +93,7 @@ Existing older event notes without `event`, `type`, or `participants` remain com
 - Older event notes continue loading even if they only have legacy fields.
 - `event: false` is treated as a deliberate opt-out and will not be loaded.
 - `participants` can be stored as a YAML list; empty values are ignored.
+- `date`/`endDate` legacy fields still read as fallbacks if `start`/`end` are absent.
 
 ## Technical direction
 
