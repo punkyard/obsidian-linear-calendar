@@ -1,6 +1,7 @@
 export interface EventCategory {
 	name: string;
 	color: string;
+	enabled: boolean;
 }
 
 export interface LinearCalendarEvent {

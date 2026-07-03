@@ -1,4 +1,4 @@
-import { App, ColorComponent, PluginSettingTab, Setting } from "obsidian";
+import { App, ColorComponent, PluginSettingTab, Setting, setIcon } from "obsidian";
 import LinearCalendarPlugin from "./main";
 import { LinearCalendarSettings } from "./types";
 
@@ -13,15 +13,15 @@ export const DEFAULT_SETTINGS: LinearCalendarSettings = {
 	highlightWeekends: true,
 	highlightWednesdays: true,
 	categories: [
-		{ name: "appointment", color: "#4f46e5" },
-		{ name: "call", color: "#0891b2" },
-		{ name: "meal", color: "#65a30d" },
-		{ name: "meeting", color: "#ca8a04" },
-		{ name: "travel", color: "#ea580c" },
-		{ name: "deadline", color: "#dc2626" },
-		{ name: "task", color: "#7c3aed" },
-		{ name: "reminder", color: "#0d9488" },
-		{ name: "other", color: "#78716c" },
+		{ name: "appointment", color: "#4f46e5", enabled: true },
+		{ name: "call", color: "#0891b2", enabled: true },
+		{ name: "meal", color: "#65a30d", enabled: true },
+		{ name: "meeting", color: "#ca8a04", enabled: true },
+		{ name: "travel", color: "#ea580c", enabled: true },
+		{ name: "deadline", color: "#dc2626", enabled: true },
+		{ name: "task", color: "#7c3aed", enabled: true },
+		{ name: "reminder", color: "#0d9488", enabled: true },
+		{ name: "other", color: "#78716c", enabled: true },
 	],
 };
 
@@ -159,22 +159,66 @@ export class LinearCalendarSettingTab extends PluginSettingTab {
 			if (existing) existing.remove();
 
 			const wrapper = containerEl.createDiv("linear-calendar-categories");
+			const cats = this.plugin.settings.categories;
 
-			this.plugin.settings.categories.forEach((category, index) => {
-				const setting = new Setting(wrapper)
-					.addText((text) =>
-						text
-							.setPlaceholder("Category name")
-							.setValue(category.name)
-							.onChange(async (value) => {
-								this.plugin.settings.categories[index]!.name = value.trim();
-								await this.plugin.saveSettings();
-							})
-					)
-					.addColorPicker((color) =>
-						color.setValue(category.color).onChange(async (value) => {
-							this.plugin.settings.categories[index]!.color = value;
+			cats.forEach((category, index) => {
+				const row = wrapper.createDiv("linear-calendar-category-row");
+				if (!category.enabled) {
+					row.addClass("linear-calendar-category-disabled");
+				}
+
+				// Left group: ↑ ↓ name input color
+				const left = row.createDiv("linear-calendar-category-left");
+
+				const upBtn = left.createEl("button");
+				upBtn.className = "clickable-icon";
+				setIcon(upBtn, "chevron-up");
+				upBtn.ariaLabel = "Move up";
+				(upBtn as HTMLButtonElement).disabled = index === 0;
+				upBtn.addEventListener("click", async () => {
+					[cats[index - 1], cats[index]] = [cats[index]!, cats[index - 1]!];
+					await this.plugin.saveSettings();
+					renderCategories();
+				});
+
+				const downBtn = left.createEl("button");
+				downBtn.className = "clickable-icon";
+				setIcon(downBtn, "chevron-down");
+				downBtn.ariaLabel = "Move down";
+				(downBtn as HTMLButtonElement).disabled = index === cats.length - 1;
+				downBtn.addEventListener("click", async () => {
+					[cats[index + 1], cats[index]] = [cats[index]!, cats[index + 1]!];
+					await this.plugin.saveSettings();
+					renderCategories();
+				});
+
+				const nameInput = left.createEl("input", {
+					attr: { type: "text", placeholder: "Category name" },
+				});
+				nameInput.value = category.name;
+				nameInput.addEventListener("change", async () => {
+					cats[index]!.name = nameInput.value.trim();
+					await this.plugin.saveSettings();
+				});
+
+				const colorInput = left.createEl("input", {
+					attr: { type: "color" },
+				});
+				colorInput.value = category.color;
+				colorInput.addEventListener("change", async () => {
+					cats[index]!.color = colorInput.value;
+					await this.plugin.saveSettings();
+				});
+
+				// Right group: toggle trash
+				const right = row.createDiv("linear-calendar-category-controls");
+				new Setting(right)
+					.setClass("linear-calendar-category-inline")
+					.addToggle((toggle) =>
+						toggle.setValue(category.enabled).onChange(async (value) => {
+							cats[index]!.enabled = value;
 							await this.plugin.saveSettings();
+							renderCategories();
 						})
 					)
 					.addExtraButton((button) =>
@@ -182,7 +226,7 @@ export class LinearCalendarSettingTab extends PluginSettingTab {
 							.setIcon("trash")
 							.setTooltip("Delete category")
 							.onClick(async () => {
-								this.plugin.settings.categories.splice(index, 1);
+								cats.splice(index, 1);
 								await this.plugin.saveSettings();
 								renderCategories();
 							})
@@ -194,7 +238,7 @@ export class LinearCalendarSettingTab extends PluginSettingTab {
 					.setButtonText("+ Add category")
 					.setCta()
 					.onClick(async () => {
-						this.plugin.settings.categories.push({ name: "", color: "#4f46e5" });
+						cats.push({ name: "", color: "#4f46e5", enabled: true });
 						await this.plugin.saveSettings();
 						renderCategories();
 					})
