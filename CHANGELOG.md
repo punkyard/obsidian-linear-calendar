@@ -7,6 +7,7 @@ The format is based on Keep a Changelog and this project follows Semantic Versio
 ## [0.2.0] - 2026-07-03
 
 ### Added
+- Default events folder changed from `yearly-events` to `Lindar/` (#52)
 - Open category system with per-color defaults and per-event color override (#53)
 - Custom combobox for category selector — click shows all options, type filters, keyboard navigable
 
