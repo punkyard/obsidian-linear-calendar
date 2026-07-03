@@ -597,6 +597,72 @@
 	background-color: var(--background-modifier-hover);
 }
 
+/* Category settings rows */
+.linear-calendar-category-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 4px 10px;
+	min-height: 42px;
+}
+
+.linear-calendar-category-row:not(:last-child) {
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.linear-calendar-category-left {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex: 1;
+}
+
+.linear-calendar-category-left input[type="text"] {
+	flex: 1;
+	max-width: 200px;
+	height: var(--input-height);
+	padding: 0 8px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--input-radius);
+	background-color: var(--background-primary);
+	color: var(--text-normal);
+	font-size: var(--font-ui-small);
+}
+
+.linear-calendar-category-left input[type="color"] {
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--input-radius);
+	cursor: pointer;
+	background: none;
+}
+
+.linear-calendar-category-controls {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+}
+
+.linear-calendar-category-inline.setting-item {
+	border: none;
+	padding: 0;
+}
+
+.linear-calendar-category-inline .setting-item-info {
+	display: none;
+}
+
+.linear-calendar-category-inline .setting-item-control {
+	gap: 6px;
+}
+
+.linear-calendar-category-disabled {
+	opacity: 0.5;
+}
+
 /* Mobile: single-letter days, 2-letter months */
 @media (max-width: 600px) {
 	.linear-calendar-weekday-cell {

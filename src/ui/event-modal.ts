@@ -149,7 +149,7 @@ export class EventModal extends Modal {
 		const listEl = comboboxEl.createEl("ul");
 		listEl.addClass("linear-calendar-combobox-list");
 
-		for (const cat of this.categories) {
+		for (const cat of this.categories.filter((c) => c.enabled)) {
 			const li = listEl.createEl("li", { text: cat.name });
 			li.dataset.value = cat.name;
 		}

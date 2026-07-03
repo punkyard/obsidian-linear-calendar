@@ -45,6 +45,11 @@ export default class LinearCalendarPlugin extends Plugin {
 
 	async loadSettings(): Promise<void> {
 		this.settings = Object.assign({}, DEFAULT_SETTINGS, (await this.loadData()) as Partial<LinearCalendarSettings>);
+		// migration: ensure every category has `enabled` field
+		this.settings.categories = this.settings.categories.map((c) => ({
+			...c,
+			enabled: c.enabled ?? true,
+		}));
 	}
 
 	async saveSettings(): Promise<void> {
