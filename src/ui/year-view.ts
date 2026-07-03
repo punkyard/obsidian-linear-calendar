@@ -273,7 +273,7 @@ export class LinearCalendarYearView extends ItemView {
 			this.currentYear,
 			events,
 			(dateStr) => this.openCreateEventModal(dateStr),
-			(event) => this.openEditEventModal(event),
+			(event) => { void this.openEditEventModal(event); },
 			(event) => this.openEventNote(event),
 			{
 				maxVisibleEventLanes: this.plugin.settings.maxVisibleEventLanes,
