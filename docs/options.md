@@ -5,7 +5,7 @@ All settings are in **Settings → Community plugins → Lindar**.
 ## Event notes folder
 
 | | |
-|---|---|
+|---|---|---|
 | Setting | Event notes folder |
 | Default | `Lindar` |
 | Description | Folder used to store calendar event notes. Relative to vault root. Created automatically if it doesn't exist. |
@@ -13,10 +13,29 @@ All settings are in **Settings → Community plugins → Lindar**.
 ## Default event color
 
 | | |
-|---|---|
+|---|---|---|
 | Setting | Default event color |
 | Default | `#4f46e5` |
 | Description | Used as the default color when creating events. A **reset** button restores the default. |
+
+## Task tag
+
+| | |
+|---|---|
+| Setting | Task tag |
+| Default | `#lindar` |
+| Description | Tag used to identify task checkbox lines for calendar display. Any `- [ ]` line containing this tag and a Tasks-plugin-compatible emoji date (📅📆🗓⏳⌛🛫) is rendered as a bordered outline bar in the grid. Color can be set per task with a backtick-wrapped `#hex` at end of line. |
+
+### Task line format
+
+```
+- [ ] Title  #tag 📅 YYYY-MM-DD `#hex`
+```
+
+- Tag: configurable (default `#lindar`)
+- Date priority: `📅|📆|🗓` (due) > `⏳|⌛` (scheduled) > `🛫` (start)
+- Color: `` `#hexcode` `` in backticks at end of line
+- Clicking a task bar opens the source note at the task line
 
 ## Motto
 
@@ -32,6 +51,8 @@ All settings are in **Settings → Community plugins → Lindar**.
 |---|---|---|
 | Highlight Wednesdays | On | Applies a muted highlight to Wednesday cells. |
 | Highlight weekends | On | Applies weekend styling to Saturday and Sunday cells. |
+
+Located after the **Motto** field and before **Expand months to fit events**.
 
 ## Event lanes
 

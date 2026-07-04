@@ -1,17 +1,20 @@
-import { Plugin, WorkspaceLeaf } from "obsidian";
+import { Plugin, TFile, WorkspaceLeaf } from "obsidian";
 import { DEFAULT_SETTINGS, LinearCalendarSettingTab } from "./settings";
 import type { LinearCalendarSettings } from "./types";
 import { LinearCalendarYearView, VIEW_TYPE_LINEAR_CALENDAR } from "./ui/year-view";
+import { CreateTaskModal } from "./ui/create-task-modal";
+import { LindarSuggest } from "./ui/lindar-suggest";
 
 export default class LinearCalendarPlugin extends Plugin {
 	settings!: LinearCalendarSettings;
+	private taskRefreshTimer: number | null = null;
 
 	async onload(): Promise<void> {
 		await this.loadSettings();
 
 		this.registerView(VIEW_TYPE_LINEAR_CALENDAR, (leaf) => new LinearCalendarYearView(leaf, this));
 
-			this.addRibbonIcon("calendar", "Lindar", () => {
+		this.addRibbonIcon("calendar", "Lindar", () => {
 			void this.activateView();
 		});
 
@@ -23,10 +26,52 @@ export default class LinearCalendarPlugin extends Plugin {
 			},
 		});
 
+		this.addCommand({
+			id: "create-task",
+			name: "Create task at cursor",
+			editorCallback: (editor) => {
+				new CreateTaskModal(this.app, editor, this).open();
+			},
+		});
+
+		this.registerEditorSuggest(new LindarSuggest(this.app, this));
+
 		this.addSettingTab(new LinearCalendarSettingTab(this.app, this));
+
+		this.registerEvent(
+			this.app.vault.on("modify", (file) => {
+				if (file instanceof TFile && file.extension === "md") {
+					this.scheduleTaskRefresh();
+				}
+			})
+		);
+		this.registerEvent(
+			this.app.vault.on("create", (file) => {
+				if (file instanceof TFile && file.extension === "md") {
+					this.scheduleTaskRefresh();
+				}
+			})
+		);
+		this.registerEvent(
+			this.app.vault.on("delete", (file) => {
+				if (file instanceof TFile && file.extension === "md") {
+					this.scheduleTaskRefresh();
+				}
+			})
+		);
 	}
 
 	onunload(): void {}
+
+	private scheduleTaskRefresh(): void {
+		if (this.taskRefreshTimer !== null) {
+			window.clearTimeout(this.taskRefreshTimer);
+		}
+		this.taskRefreshTimer = window.setTimeout(() => {
+			this.taskRefreshTimer = null;
+			this.refreshCalendar();
+		}, 2000);
+	}
 
 	async activateView(): Promise<void> {
 		const { workspace } = this.app;

@@ -1,9 +1,10 @@
-import { ItemView, TFile, WorkspaceLeaf } from "obsidian";
+import { ItemView, MarkdownView, TFile, WorkspaceLeaf } from "obsidian";
 import type LinearCalendarPlugin from "../main";
 import { renderCalendar } from "./calendar-renderer";
 import { EventModal } from "./event-modal";
 import { deleteEvent, generateEventId, loadEvents, saveEvent, updateEvent } from "../events/event-store";
-import type { LinearCalendarEvent } from "../types";
+import { loadTasks } from "../events/task-store";
+import type { LinearCalendarEvent, LindarTask } from "../types";
 import { getContrastTextColor } from "../utils/colors";
 
 export const VIEW_TYPE_LINEAR_CALENDAR = "linear-view";
@@ -16,6 +17,7 @@ export class LinearCalendarYearView extends ItemView {
 	private yearDropdown: HTMLElement | null = null;
 	private removeYearDropdownListener: (() => void) | null = null;
 	private eventsCache: LinearCalendarEvent[] | null = null;
+	private tasksCache: LindarTask[] | null = null;
 	private navBar: HTMLElement | null = null;
 	private renderToken = 0;
 	private pendingRenderFrame: number | null = null;
@@ -258,10 +260,14 @@ export class LinearCalendarYearView extends ItemView {
 		if (forceReload || !this.eventsCache) {
 			this.eventsCache = await loadEvents(this.plugin.app, this.plugin.settings.eventsFolder);
 		}
+		if (forceReload || !this.tasksCache) {
+			this.tasksCache = await loadTasks(this.plugin.app, this.plugin.settings.taskTag);
+		}
 
 		if (token !== this.renderToken) return;
 
 		const events = this.eventsCache;
+		const tasks = this.tasksCache;
 		if (!events) return;
 
 		container.style.setProperty("--linear-calendar-today-color", this.plugin.settings.defaultColor);
@@ -272,9 +278,11 @@ export class LinearCalendarYearView extends ItemView {
 			container,
 			this.currentYear,
 			events,
+			tasks ?? [],
 			(dateStr) => this.openCreateEventModal(dateStr),
 			(event) => { void this.openEditEventModal(event); },
 			(event) => this.openEventNote(event),
+			(task) => this.openTaskNote(task),
 			{
 				maxVisibleEventLanes: this.plugin.settings.maxVisibleEventLanes,
 				adaptMonthLanesToEvents: this.plugin.settings.adaptMonthLanesToEvents,
@@ -341,6 +349,28 @@ export class LinearCalendarYearView extends ItemView {
 		if (file instanceof TFile) {
 			void this.app.workspace.getLeaf().openFile(file);
 		}
+	}
+
+	private async openTaskNote(task: LindarTask): Promise<void> {
+		const file = this.app.vault.getAbstractFileByPath(task.filePath);
+		if (!(file instanceof TFile)) return;
+		const leaf = this.app.workspace.getLeaf();
+		await leaf.openFile(file);
+		this.scrollEditorToLine(leaf, task.line);
+	}
+
+	private scrollEditorToLine(leaf: WorkspaceLeaf, line: number): void {
+		const view = leaf.view;
+		if (!view || !("editor" in view)) return;
+		const editor = (view as MarkdownView).editor;
+		const ch = editor.getLine(line).length;
+		editor.setCursor({ line, ch });
+		requestAnimationFrame(() => {
+			editor.scrollIntoView(
+				{ from: { line, ch }, to: { line, ch } },
+				true
+			);
+		});
 	}
 
 	private async openEditEventModal(event: LinearCalendarEvent): Promise<void> {
