@@ -48,21 +48,22 @@ We'd like to thank him for his approach and his inspiration that guided the visu
 
 ## Quick task
 
-Task checkboxes from any vault note appear as bordered outline bars in the calendar.
+1. go to an empty line in any note
+2. type `/` and press `Enter` or `Tab` when "Lindar: Create task" appears
+3. fill in `TITLE`, optional `START` and `DUE` dates, and `COLOR`
+4. press **Create** — the task line is inserted at that line
+5. open Lindar to see the task bar on the calendar
+
+Alternatively, create a task line manually:
 
 ```
 - [ ] Title #lindar 🛫 YYYY-MM-DD 📅 YYYY-MM-DD `#hex`
 ```
 
-- Tag filter configurable in settings (default `#lindar`)
-- Date emoji: `🛫` (start) or `📅` (due) or `⏳` (scheduled) — Tasks plugin compatible
-- Color: `` `#hex` `` in backticks at end of line
+- Tag filter in settings (default `#lindar`)
+- Date emoji: `🛫` (start), `📅` (due), `⏳` (scheduled) — Tasks plugin compatible
+- Color: `` `#hex` `` in backticks
 - Range bars when both start and due are present
-
-### Create a task
-
-- **Type `/` at line start** in any note → pick "Lindar: Create task" → fill the modal
-- Or use **Command Palette** → `Lindar: Create task at cursor`
 
 ---
 ### ⭐️ **Roadmap** unlocks with GitHub stars:
