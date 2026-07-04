@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog and this project follows Semantic Versioning.
 
+## [0.3.1] - 2026-07-04
+
+### Fixed
+- Lint warnings: `void` return in task callback, `window.requestAnimationFrame` for popout window compatibility (#64)
+
 ## [0.3.0] - 2026-07-04
 
 ### Added
@@ -13,8 +18,6 @@ The format is based on Keep a Changelog and this project follows Semantic Versio
 - Fenced code blocks skipped during task scan (#62)
 - Configurable task tag in settings (default `#lindar`) (#62)
 - `endDate` field on `LindarTask` for range rendering (#62)
-
-### Changed
 - Task date priority: `🛫` (start) → `📅` (due) → `⏳` (scheduled) — bar shows on start date when both start and due are present (#62)
 - Event modal buttons: Save/Cancel/Delete left-aligned, Open note right-aligned (#62)
 
