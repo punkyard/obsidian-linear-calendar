@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog and this project follows Semantic Versioning.
 
+## [Unreleased]
+
+### Added
+- Task bars: vault-wide scan of `- [ ]` lines matching configurable tag + Tasks-plugin emoji date → rendered as bordered outline bars on calendar grid (#62)
+- Range bars: tasks with both `🛫` (start) and `📅` (due) dates span across columns (#62)
+- Task creation modal: type `/` at line start (EditorSuggest) or Command Palette → modal with title, START/DUE date+time pickers, color picker (#62)
+- Fenced code blocks skipped during task scan (#62)
+- Configurable task tag in settings (default `#lindar`) (#62)
+- `endDate` field on `LindarTask` for range rendering (#62)
+
+### Changed
+- Task date priority: `🛫` (start) → `📅` (due) → `⏳` (scheduled) — bar shows on start date when both start and due are present (#62)
+- Event modal buttons: Save/Cancel/Delete left-aligned, Open note right-aligned (#62)
+
 ## [0.2.2] - 2026-07-03
 
 ### Fixed

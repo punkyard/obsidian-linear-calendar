@@ -12,6 +12,7 @@ export const DEFAULT_SETTINGS: LinearCalendarSettings = {
 	adaptMonthLanesToEvents: false,
 	highlightWeekends: true,
 	highlightWednesdays: true,
+	taskTag: "#lindar",
 	categories: [
 		{ name: "appointment", color: "#4f46e5", enabled: true },
 		{ name: "call", color: "#0891b2", enabled: true },
@@ -108,6 +109,20 @@ export class LinearCalendarSettingTab extends PluginSettingTab {
 					await this.plugin.saveSettings();
 					this.plugin.refreshCalendar();
 				})
+			);
+
+		new Setting(containerEl)
+			.setName("Task tag")
+			.setDesc("Tag used to identify tasks for calendar display.")
+			.addText((text) =>
+				text
+					.setPlaceholder(DEFAULT_SETTINGS.taskTag)
+					.setValue(this.plugin.settings.taskTag)
+					.onChange(async (value) => {
+						this.plugin.settings.taskTag = value.trim() || DEFAULT_SETTINGS.taskTag;
+						await this.plugin.saveSettings();
+						this.plugin.refreshCalendar();
+					})
 			);
 
 		let lanesSetting: Setting;

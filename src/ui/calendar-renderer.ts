@@ -6,7 +6,7 @@
 
 import { getContrastTextColor, getEventColorTone } from "../utils/colors";
 import { getDaysInMonth, getFirstDayOfWeek, isToday, isWeekend, isWednesday, getWeekdayLabels, getWeekdayLabelsMobile, getMonthNameShort, getMonthNameShortMobile, getWeekNumber, isMonday } from "../utils/dates";
-import type { LinearCalendarEvent } from "../types";
+import type { LinearCalendarEvent, LindarTask } from "../types";
 
 const MAX_COLS = 37; // 6 (max offset) + 31 (max days in month)
 const MONTH_BASE_HEIGHT = 24;
@@ -26,9 +26,11 @@ export function renderCalendar(
 	container: HTMLElement,
 	year: number,
 	events: LinearCalendarEvent[],
+	tasks: LindarTask[],
 	onDateClick?: (dateStr: string) => void,
 	onEventClick?: (event: LinearCalendarEvent) => void,
 	onEventCmdClick?: (event: LinearCalendarEvent) => void,
+	onTaskClick?: (task: LindarTask) => void,
 	options?: CalendarLayoutOptions
 ): void {
 	container.empty();
@@ -59,7 +61,7 @@ export function renderCalendar(
 
 	// 12 month rows
 	for (let month = 1; month <= 12; month++) {
-		renderMonthRow(monthsGrid, year, month, events, layoutOptions, onDateClick, onEventClick, onEventCmdClick);
+		renderMonthRow(monthsGrid, year, month, events, tasks, layoutOptions, onDateClick, onEventClick, onEventCmdClick, onTaskClick);
 	}
 
 	// Bottom weekday row (repeated day line)
@@ -95,10 +97,12 @@ function renderMonthRow(
 	year: number,
 	month: number,
 	events: LinearCalendarEvent[],
+	tasks: LindarTask[],
 	layoutOptions: CalendarLayoutOptions,
 	onDateClick?: (dateStr: string) => void,
 	onEventClick?: (event: LinearCalendarEvent) => void,
-	onEventCmdClick?: (event: LinearCalendarEvent) => void
+	onEventCmdClick?: (event: LinearCalendarEvent) => void,
+	onTaskClick?: (task: LindarTask) => void
 ): void {
 	const monthRow = wrapper.createDiv("linear-calendar-month-row");
 
@@ -166,10 +170,17 @@ function renderMonthRow(
 
 	const {
 		eventsLayer,
-		totalLanes,
+		totalLanes: eventLanes,
 		eventSpanStartCol,
 		eventSpanEndCol,
 	} = renderMonthEventBars(monthRow, year, month, daysInMonth, firstDayOffset, events, onEventClick, onEventCmdClick);
+
+	let taskLanes = 0;
+	if (eventsLayer && tasks.length > 0) {
+		taskLanes = renderMonthTaskBars(eventsLayer, year, month, daysInMonth, firstDayOffset, tasks, eventLanes, onTaskClick);
+	}
+
+	const totalLanes = eventLanes + taskLanes;
 	const visibleLanes = getVisibleLanes(totalLanes, layoutOptions);
 	const rowHeightLanes = getRowHeightLanes(visibleLanes, totalLanes, layoutOptions);
 	applyMonthRowLayout(monthRow, visibleLanes, rowHeightLanes, totalLanes, layoutOptions);
@@ -332,6 +343,74 @@ function renderMonthEventBars(
 		eventSpanStartCol: minEventCol,
 		eventSpanEndCol: maxEventCol,
 	};
+}
+
+function renderMonthTaskBars(
+	eventsLayer: HTMLElement,
+	year: number,
+	month: number,
+	daysInMonth: number,
+	firstDayOffset: number,
+	tasks: LindarTask[],
+	startLaneIndex: number,
+	onTaskClick?: (task: LindarTask) => void
+): number {
+	const monthStart = `${year}-${String(month).padStart(2, "0")}-01`;
+	const monthEnd = `${year}-${String(month).padStart(2, "0")}-${String(daysInMonth).padStart(2, "0")}`;
+
+	const monthTasks = tasks
+		.filter((t) => {
+			const taskEnd = t.endDate ?? t.date;
+			return t.date <= monthEnd && taskEnd >= monthStart;
+		})
+		.sort((a, b) => {
+			if (a.date !== b.date) return a.date.localeCompare(b.date);
+			const aEnd = a.endDate ?? a.date;
+			const bEnd = b.endDate ?? b.date;
+			return aEnd.localeCompare(bEnd);
+		});
+
+	if (monthTasks.length === 0) return 0;
+
+	const laneLastEndCol: number[] = [];
+
+	for (const task of monthTasks) {
+		const taskEnd = task.endDate ?? task.date;
+		const visibleStart = task.date < monthStart ? monthStart : task.date;
+		const visibleEnd = taskEnd > monthEnd ? monthEnd : taskEnd;
+
+		const startDay = dateDayInMonth(visibleStart);
+		const endDay = dateDayInMonth(visibleEnd);
+		if (!Number.isFinite(startDay) || !Number.isFinite(endDay) || endDay < startDay) continue;
+
+		const startCol = firstDayOffset + startDay;
+		const endColExclusive = firstDayOffset + endDay + 1;
+
+		let laneIndex = laneLastEndCol.findIndex((lastEndCol) => startCol > lastEndCol);
+		if (laneIndex === -1) {
+			laneIndex = laneLastEndCol.length;
+			laneLastEndCol.push(endColExclusive - 1);
+		} else {
+			laneLastEndCol[laneIndex] = endColExclusive - 1;
+		}
+
+		const bar = eventsLayer.createDiv("linear-calendar-task-bar");
+		bar.setText(task.title);
+		bar.style.setProperty("--task-color", task.color);
+		bar.style.gridColumn = `${startCol} / ${endColExclusive}`;
+		bar.style.gridRow = String(startLaneIndex + laneIndex + 1);
+		bar.setAttribute("title", task.title);
+
+		if (task.date < monthStart) bar.addClass("linear-calendar-event-continues-left");
+		if (taskEnd > monthEnd) bar.addClass("linear-calendar-event-continues-right");
+
+		bar.addEventListener("click", (e) => {
+			e.stopPropagation();
+			onTaskClick?.(task);
+		});
+	}
+
+	return laneLastEndCol.length;
 }
 
 function toggleLinkedEventBarHoverState(sourceBar: HTMLElement, eventId: string, isHovered: boolean): void {

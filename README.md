@@ -25,28 +25,44 @@ We'd like to thank him for his approach and his inspiration that guided the visu
 | Development guide | [`docs/development.md`](docs/development.md) |
 | Roadmap | [`docs/roadmap.md`](docs/roadmap.md) |
 | Design notes | [`docs/design.md`](docs/design.md) |
-| Day highlights | [`docs/highlights.md`](docs/highlights.md) |
-| Categories | [`docs/categories.md`](docs/categories.md) — type labels with default colors, per-event override |
 | Changelog | [`CHANGELOG.md`](CHANGELOG.md) |
 ## Options
 ![[options.png]]
-## Manage categories
-![[options-categories.png]]
 
 ---
+
 ## Quick start
 
-1. choose your `Events notes folder` in `Settings > Community plugins > Lindar` (default is `yearly-events`)
-2. set hotkey for **Lindar: Open**` in `Settings > Hotkeys` (suggested: cmd+Shift+L`)
+1. choose your `Events notes folder` in `Settings > Community plugins > Lindar` (default is `Lindar`)
+2. set hotkey for **Lindar: Open** in `Settings > Hotkeys` (suggested: `Cmd+Shift+L`)
 3. open the `Linear Calendar` tab from the `ribbon` icon or command palette or hotkey
-4. click a date (soon drag across dates) to create an event
+4. click a date to create an event
 5. fill in `TITLE`, date range, color, and optional metadata (`TYPE`, `PARTICIPANTS`, `DESCRIPTION`)
 6. on `Save`: the event is written as a Markdown note in your configured events folder
-7. `cmd+click`an event to open its related local note
+7. `cmd+click` an event to open its related local note
+8. add `- [ ] Task #lindar 📅 YYYY-MM-DD \`#hex\`` to any note to render a task bar on the calendar
 
-![](assets/event-details.png)
+![event](assets/event-details.png)
 
-![[event-note.png]]
+![note](assets/event-note.png)
+
+## Quick task
+
+Task checkboxes from any vault note appear as bordered outline bars in the calendar.
+
+```
+- [ ] Title #lindar 🛫 YYYY-MM-DD 📅 YYYY-MM-DD `#hex`
+```
+
+- Tag filter configurable in settings (default `#lindar`)
+- Date emoji: `🛫` (start) or `📅` (due) or `⏳` (scheduled) — Tasks plugin compatible
+- Color: `` `#hex` `` in backticks at end of line
+- Range bars when both start and due are present
+
+### Create a task
+
+- **Type `/` at line start** in any note → pick "Lindar: Create task" → fill the modal
+- Or use **Command Palette** → `Lindar: Create task at cursor`
 
 ---
 ### ⭐️ **Roadmap** unlocks with GitHub stars:

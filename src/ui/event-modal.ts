@@ -288,20 +288,22 @@ export class EventModal extends Modal {
 
 		// Buttons
 		const buttons = form.createDiv("linear-calendar-modal-buttons");
-		const saveBtn = buttons.createEl("button", {
+		const leftGroup = buttons.createDiv("linear-calendar-modal-buttons-left");
+
+		const saveBtn = leftGroup.createEl("button", {
 			text: this.existingEvent ? "Save" : "Create",
 			attr: { type: "submit" },
 		});
 		saveBtn.addClass("mod-cta");
 
-		const cancelBtn = buttons.createEl("button", {
+		const cancelBtn = leftGroup.createEl("button", {
 			text: "Cancel",
 			attr: { type: "button" },
 		});
 		cancelBtn.onclick = () => this.close();
 
 		if (this.existingEvent && this.onDelete) {
-			const deleteBtn = buttons.createEl("button", {
+			const deleteBtn = leftGroup.createEl("button", {
 				text: "Delete",
 				attr: { type: "button" },
 			});
@@ -313,7 +315,8 @@ export class EventModal extends Modal {
 		}
 
 		if (this.existingEvent) {
-			const openBtn = buttons.createEl("button", {
+			const rightGroup = buttons.createDiv("linear-calendar-modal-buttons-right");
+			const openBtn = rightGroup.createEl("button", {
 				text: "Open note",
 				attr: { type: "button" },
 			});

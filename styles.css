@@ -458,6 +458,32 @@
 	padding-right: 4px;
 }
 
+/* Task bars — bordered outline */
+.linear-calendar-task-bar {
+	align-self: stretch;
+	height: var(--linear-calendar-event-lane-height);
+	padding: 0 4px;
+	border-radius: 6px;
+	background: transparent;
+	border: 1.5px solid var(--task-color);
+	color: var(--task-color);
+	font-size: 0.58rem;
+	font-weight: 600;
+	line-height: calc(var(--linear-calendar-event-lane-height) - 3px);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	cursor: pointer;
+	pointer-events: auto;
+	min-width: 0;
+	transition: background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.linear-calendar-task-bar:hover {
+	background-color: color-mix(in srgb, var(--task-color) 15%, transparent);
+	box-shadow: 0 0 0 1px var(--task-color);
+}
+
 /* Event modal */
 .linear-calendar-event-modal .linear-calendar-modal-field {
 	display: flex;
@@ -505,9 +531,19 @@
 
 .linear-calendar-event-modal .linear-calendar-modal-buttons {
 	display: flex;
-	gap: 8px;
-	justify-content: flex-end;
+	justify-content: space-between;
 	margin-top: 16px;
+}
+
+.linear-calendar-event-modal .linear-calendar-modal-buttons-left {
+	display: flex;
+	gap: 8px;
+}
+
+.linear-calendar-event-modal .linear-calendar-modal-buttons-right {
+	display: flex;
+	gap: 8px;
+	align-items: center;
 }
 
 .linear-calendar-event-modal .linear-calendar-delete-btn {

@@ -16,6 +16,15 @@ export interface LinearCalendarEvent {
 	filePath?: string;
 }
 
+export interface LindarTask {
+	title: string;
+	date: string;
+	endDate?: string;
+	color: string;
+	filePath: string;
+	line: number;
+}
+
 export interface LinearCalendarSettings {
 	eventsFolder: string;
 	defaultColor: string;
@@ -25,4 +34,5 @@ export interface LinearCalendarSettings {
 	highlightWeekends: boolean;
 	highlightWednesdays: boolean;
 	categories: EventCategory[];
+	taskTag: string;
 }
