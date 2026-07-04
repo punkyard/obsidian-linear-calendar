@@ -1,9 +1,6 @@
 # 🚧 **Lindar** is under *development*
 
-> Yet another yearly linear calendar plugin for Obsidian, designed for long-horizon planning, but:
-> • yearly
-> • horizontal
-> • linear
+> Yet another yearly linear calendar plugin for Obsidian, designed for long-horizon planning
 
 ![](assets/hero.png)
 
@@ -16,22 +13,25 @@ We'd like to thank him for his approach and his inspiration that guided the visu
 > ***challenge your actions***
 
 ---
-## Documentation
+
+### Documentation
 
 | Topic | |
-|---|---|---|
+|---|---|
 | All options reference | [`docs/options.md`](docs/options.md) |
 | Features & event format | [`docs/features.md`](docs/features.md) |
 | Development guide | [`docs/development.md`](docs/development.md) |
 | Roadmap | [`docs/roadmap.md`](docs/roadmap.md) |
 | Design notes | [`docs/design.md`](docs/design.md) |
 | Changelog | [`CHANGELOG.md`](CHANGELOG.md) |
-## Options
-![[options.png]]
+
+### Options
+
+![options](assets/options.png)
 
 ---
 
-## Quick start
+### Create event
 
 1. choose your `Events notes folder` in `Settings > Community plugins > Lindar` (default is `Lindar`)
 2. set hotkey for **Lindar: Open** in `Settings > Hotkeys` (suggested: `Cmd+Shift+L`)
@@ -46,26 +46,17 @@ We'd like to thank him for his approach and his inspiration that guided the visu
 
 ![note](assets/event-note.png)
 
-## Quick task
+### Insert task
 
-1. go to an empty line in any note
-2. type `/` and press `Enter` or `Tab` when "Lindar: Create task" appears
-3. fill in `TITLE`, optional `START` and `DUE` dates, and `COLOR`
-4. press **Create** — the task line is inserted at that line
+1. set tag filter in `Settings > Community plugins > Lindar` (default `#lindar`)
+2. go to an empty line in any note
+2. type `/Lindar: Create task`
+3. fill in `TITLE`, `START` and/or `DUE` dates, optional `TIME`, and `COLOR`
+4. press **Create** to instert the task line
 5. open Lindar to see the task bar on the calendar
-
-Alternatively, create a task line manually:
-
-```
-- [ ] Title #lindar 🛫 YYYY-MM-DD 📅 YYYY-MM-DD `#hex`
-```
-
-- Tag filter in settings (default `#lindar`)
-- Date emoji: `🛫` (start), `📅` (due), `⏳` (scheduled) — Tasks plugin compatible
-- Color: `` `#hex` `` in backticks
-- Range bars when both start and due are present
-
+  
 ---
+
 ### ⭐️ **Roadmap** unlocks with GitHub stars:
 
 - _100 GitHub ⭐_
@@ -81,11 +72,13 @@ Alternatively, create a task line manually:
     - CalDAV sync
     - two-way sync with remote calendars
     - iCal feed import
-
+  
 ---
-## License
+  
+### License
 
 This project is licensed under the **[MIT License](LICENSE)**.
 
 ---
+  
 <p align="center"><sub>made with ⏳ by <a href="https://github.com/punkyard">punkyard</a></sub></p>

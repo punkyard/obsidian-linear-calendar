@@ -28,7 +28,7 @@ export default class LinearCalendarPlugin extends Plugin {
 
 		this.addCommand({
 			id: "create-task",
-			name: "Create task at cursor",
+			name: "Create task",
 			editorCallback: (editor) => {
 				new CreateTaskModal(this.app, editor, this).open();
 			},
