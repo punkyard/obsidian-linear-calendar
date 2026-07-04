@@ -282,7 +282,7 @@ export class LinearCalendarYearView extends ItemView {
 			(dateStr) => this.openCreateEventModal(dateStr),
 			(event) => { void this.openEditEventModal(event); },
 			(event) => this.openEventNote(event),
-			(task) => this.openTaskNote(task),
+			(task) => { void this.openTaskNote(task); },
 			{
 				maxVisibleEventLanes: this.plugin.settings.maxVisibleEventLanes,
 				adaptMonthLanesToEvents: this.plugin.settings.adaptMonthLanesToEvents,
@@ -365,7 +365,7 @@ export class LinearCalendarYearView extends ItemView {
 		const editor = (view as MarkdownView).editor;
 		const ch = editor.getLine(line).length;
 		editor.setCursor({ line, ch });
-		requestAnimationFrame(() => {
+		window.requestAnimationFrame(() => {
 			editor.scrollIntoView(
 				{ from: { line, ch }, to: { line, ch } },
 				true
